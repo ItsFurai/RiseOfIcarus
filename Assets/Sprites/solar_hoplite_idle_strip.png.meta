@@ -140,8 +140,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 717b6735069f7844b9e34e7d2fd602d7
-      internalID: -353743690
+      spriteID: 0abbfa97872a746499fb7f0a33c56ede
+      internalID: -1231202594
       vertices: []
       indices: 
       edges: []
@@ -157,7 +157,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      solar_hoplite_idle_strip_1: -353743690
+      solar_hoplite_idle_strip_1: -1231202594
       solar_hoplite_idle_strip_0: 279954753
   spritePackingTag: 
   pSDRemoveMatte: 0

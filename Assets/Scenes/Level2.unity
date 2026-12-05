@@ -258,7 +258,7 @@ GameObject:
   - component: {fileID: 120054267}
   - component: {fileID: 120054266}
   m_Layer: 0
-  m_Name: prop_clay_pots (1)
+  m_Name: ClayPots
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -595,8 +595,8 @@ GameObject:
   - component: {fileID: 184575651}
   - component: {fileID: 184575650}
   - component: {fileID: 184575653}
-  m_Layer: 0
-  m_Name: prop_aqueduct_arch (2)
+  m_Layer: 3
+  m_Name: Arch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -725,7 +725,7 @@ GameObject:
   - component: {fileID: 212457953}
   - component: {fileID: 212457952}
   m_Layer: 0
-  m_Name: wall_marble_column
+  m_Name: MarbleColumns
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -934,7 +934,7 @@ GameObject:
   - component: {fileID: 320113360}
   - component: {fileID: 320113359}
   m_Layer: 3
-  m_Name: platform_market_awning (1)
+  m_Name: MarketAwning
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1877,7 +1877,7 @@ GameObject:
   - component: {fileID: 770309774}
   - component: {fileID: 770309773}
   m_Layer: 0
-  m_Name: hazard_bronze_spikes (1)
+  m_Name: BronzeSpikes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2035,7 +2035,7 @@ GameObject:
   - component: {fileID: 857382020}
   - component: {fileID: 857382019}
   m_Layer: 0
-  m_Name: prop_sun_banner (3)
+  m_Name: SunBanner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2203,7 +2203,7 @@ GameObject:
   - component: {fileID: 1184087206}
   - component: {fileID: 1184087205}
   m_Layer: 0
-  m_Name: prop_sun_banner (2)
+  m_Name: SunBanner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2287,7 +2287,7 @@ GameObject:
   - component: {fileID: 1235306426}
   - component: {fileID: 1235306425}
   m_Layer: 0
-  m_Name: prop_aqueduct_arch (3)
+  m_Name: Arch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2371,7 +2371,7 @@ GameObject:
   - component: {fileID: 1265150845}
   - component: {fileID: 1265150844}
   m_Layer: 0
-  m_Name: prop_aqueduct_arch (1)
+  m_Name: Arch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2456,7 +2456,7 @@ GameObject:
   - component: {fileID: 1269252132}
   - component: {fileID: 1269252131}
   m_Layer: 3
-  m_Name: platform_market_awning
+  m_Name: MarketAwning
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2566,7 +2566,7 @@ GameObject:
   - component: {fileID: 1309052278}
   - component: {fileID: 1309052277}
   m_Layer: 0
-  m_Name: prop_sun_banner (1)
+  m_Name: SunBanner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2920,7 +2920,7 @@ GameObject:
   - component: {fileID: 1540944311}
   - component: {fileID: 1540944310}
   m_Layer: 0
-  m_Name: prop_sun_banner
+  m_Name: SunBanner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3006,7 +3006,7 @@ GameObject:
   - component: {fileID: 1562036062}
   - component: {fileID: 1562036065}
   m_Layer: 0
-  m_Name: hazard_bronze_spikes
+  m_Name: BronzeSpikes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3323,7 +3323,7 @@ GameObject:
   - component: {fileID: 1641733033}
   - component: {fileID: 1641733032}
   m_Layer: 0
-  m_Name: wall_marble_column (1)
+  m_Name: MarbleColumn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3747,7 +3747,6 @@ GameObject:
   - component: {fileID: 1775002054}
   - component: {fileID: 1775002053}
   - component: {fileID: 1775002052}
-  - component: {fileID: 1775002051}
   - component: {fileID: 1775002050}
   - component: {fileID: 1775002056}
   - component: {fileID: 1775002055}
@@ -3778,32 +3777,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!61 &1775002051
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775002049}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -1.5923195, y: 0.7947085}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.063}
-    oldSize: {x: 3.84, y: 3.84}
-    newSize: {x: 3.84, y: 3.84}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.94794464, y: 0.45280504}
-  m_EdgeRadius: 0
 --- !u!61 &1775002052
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3817,7 +3790,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.033672333, y: 1.0874442}
+  m_Offset: {x: 0, y: 1.15}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.063}
@@ -3828,7 +3801,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.4705276, y: 2.6587284}
+  m_Size: {x: 1.6, y: 2.3}
   m_EdgeRadius: 0
 --- !u!212 &1775002053
 SpriteRenderer:
@@ -4126,7 +4099,7 @@ GameObject:
   - component: {fileID: 1892286533}
   - component: {fileID: 1892286532}
   m_Layer: 0
-  m_Name: prop_clay_pots (2)
+  m_Name: ClayPots
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4307,7 +4280,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1956329351}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 140.81, y: -2.4, z: 0.39007193}
+  m_LocalPosition: {x: 137.01, y: -2.31, z: 0.39007193}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4436,7 +4409,7 @@ GameObject:
   - component: {fileID: 2090666532}
   - component: {fileID: 2090666531}
   m_Layer: 0
-  m_Name: prop_market_stall
+  m_Name: MarketStall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4520,7 +4493,7 @@ GameObject:
   - component: {fileID: 2102134151}
   - component: {fileID: 2102134150}
   m_Layer: 0
-  m_Name: prop_aqueduct_arch
+  m_Name: Arch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4605,7 +4578,7 @@ GameObject:
   - component: {fileID: 2135905235}
   - component: {fileID: 2135905234}
   m_Layer: 0
-  m_Name: wall_marble_column (2)
+  m_Name: MarbleColumn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -72,6 +72,16 @@ public class HopliteEnemy : EnemyController
     // Update is called once per frame
     void Update()
     {
+        // keep the spear box on the side he is facing (art faces left, so flipX = facing right)
+        foreach (BoxCollider2D box in GetComponents<BoxCollider2D>())
+        {
+            if (box.isTrigger)
+            {
+                float side = sr.flipX ? 1 : -1;
+                box.offset = new Vector2(Mathf.Abs(box.offset.x) * side, box.offset.y);
+            }
+        }
+
         // thrust the spear when Icarus is close and in front of him
         PlayerController player = FindObjectOfType<PlayerController>();
         if (player != null)
@@ -81,7 +91,8 @@ public class HopliteEnemy : EnemyController
             bool inFront = (toPlayer > 0) == sr.flipX;   // art faces left: flipX true = facing right
 
             // Icarus is close and on the same level: turn round to face him
-            if (!inFront && Mathf.Abs(toPlayer) < 4f && upDown < 1.5f && Time.time >= attackingUntil)
+            // (not when Icarus is right on top of him, or he'd flip back and forth every frame)
+            if (!inFront && Mathf.Abs(toPlayer) > 0.4f && Mathf.Abs(toPlayer) < 4f && upDown < 1.5f && Time.time >= attackingUntil)
             {
                 Flip();
                 inFront = true;
@@ -100,11 +111,28 @@ public class HopliteEnemy : EnemyController
             GetComponent<Animator>().Play("HopliteWalk");
         }
 
+        // standing still while thrusting: no ledge check needed
+        if (Time.time < attackingUntil) return;
+
         // turn around if there is no ground just in front of his feet
         float dir = sr.flipX ? 1 : -1;
         Bounds b = GetComponent<Collider2D>().bounds;
         Vector2 ahead = new Vector2(dir > 0 ? b.max.x + 0.05f : b.min.x - 0.05f, b.min.y + 0.1f);
         if (!Physics2D.Raycast(ahead, Vector2.down, 0.4f, LayerMask.GetMask("Ground")))
+        {
+            Flip();
+        }
+    }
+
+    // replaces EnemyController's version: the spear hurts Icarus but the
+    // Hoplite no longer turns his back after a hit
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.tag == "Player")
+        {
+            FindObjectOfType<PlayerStats>().TakeDamage(damage);
+        }
+        else if (other.tag == "Enemy")
         {
             Flip();
         }

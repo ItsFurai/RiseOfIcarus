@@ -35,6 +35,16 @@ public class HelionBoss : MonoBehaviour
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         player = FindObjectOfType<PlayerController>().transform;
+
+        // Helion and Icarus pass through each other (no pushing or sticking).
+        // The charge still hurts: see the check in Update.
+        foreach (Collider2D mine in GetComponents<Collider2D>())
+        {
+            foreach (Collider2D his in player.GetComponents<Collider2D>())
+            {
+                Physics2D.IgnoreCollision(mine, his);
+            }
+        }
     }
 
     void Update()
@@ -52,6 +62,13 @@ public class HelionBoss : MonoBehaviour
         if (charging)
         {
             rb.velocity = new Vector2(chargeDir * chargeSpeed, rb.velocity.y);
+
+            // ran into Icarus (he didn't jump over): 1 damage
+            if (Mathf.Abs(player.position.x - transform.position.x) < 0.8f &&
+                player.position.y - transform.position.y < 1.5f)
+            {
+                FindObjectOfType<PlayerStats>().TakeDamage(1);
+            }
             return;
         }
 
@@ -83,7 +100,9 @@ public class HelionBoss : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter2D(Collision2D other)
+    // Stay (not Enter) so it also works when he is already touching the pillar
+    // and charges into it again
+    void OnCollisionStay2D(Collision2D other)
     {
         if (dead) return;
 

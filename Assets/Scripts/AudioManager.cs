@@ -22,7 +22,13 @@ public class AudioManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
         }
-        else Destroy(gameObject);
+        else
+        {
+            Instance.levelMusic = levelMusic;
+            Instance.bossMusic = bossMusic;
+            if (Instance.musicSource.clip != levelMusic) Instance.PlayMusic(levelMusic);
+            Destroy(gameObject);
+        }
     }
 
     void Start()

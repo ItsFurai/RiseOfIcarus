@@ -5,6 +5,7 @@ using UnityEngine;
 public class Checkpoint : MonoBehaviour
 {
     public Sprite litSprite;
+    public GameObject hint;
 
     void Start()
     {
@@ -20,7 +21,13 @@ public class Checkpoint : MonoBehaviour
             {
                 GetComponent<SpriteRenderer>().sprite = litSprite;
             }
+            if (hint != null) hint.SetActive(true);
         }
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.tag == "Player" && hint != null) hint.SetActive(false);
     }
 
     void Update()

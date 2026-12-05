@@ -245,11 +245,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-<<<<<<< HEAD:Assets/Scenes/SampleScene.unity
-  m_RootOrder: 12
-=======
   m_RootOrder: 13
->>>>>>> 2c05de4f874d661cd4419b06f44460bcae314535:Assets/Scenes/Level2.unity
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &120054265
 GameObject:
@@ -348,11 +344,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1226581954180832880, guid: a46e51dae38ad5045b62a35217ff8be6, type: 3}
       propertyPath: m_RootOrder
-<<<<<<< HEAD:Assets/Scenes/SampleScene.unity
-      value: 3
-=======
       value: 4
->>>>>>> 2c05de4f874d661cd4419b06f44460bcae314535:Assets/Scenes/Level2.unity
       objectReference: {fileID: 0}
     - target: {fileID: 1226581954180832880, guid: a46e51dae38ad5045b62a35217ff8be6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1966,8 +1958,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 19
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< HEAD:Assets/Scenes/SampleScene.unity
-=======
 --- !u!1 &1407983100
 GameObject:
   m_ObjectHideFlags: 0
@@ -2013,7 +2003,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
->>>>>>> 2c05de4f874d661cd4419b06f44460bcae314535:Assets/Scenes/Level2.unity
 --- !u!1001 &1409997069
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2027,11 +2016,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 142786870712456261, guid: d142dbeef3c3ed84f97c4c522e88b546, type: 3}
       propertyPath: m_RootOrder
-<<<<<<< HEAD:Assets/Scenes/SampleScene.unity
-      value: 2
-=======
       value: 3
->>>>>>> 2c05de4f874d661cd4419b06f44460bcae314535:Assets/Scenes/Level2.unity
       objectReference: {fileID: 0}
     - target: {fileID: 142786870712456261, guid: d142dbeef3c3ed84f97c4c522e88b546, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3498,73 +3483,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 546128360b9e6e94db9c44d12a1963a0, type: 3}
-<<<<<<< HEAD:Assets/Scenes/SampleScene.unity
---- !u!1001 &4521669338925062386
-=======
 --- !u!1001 &6523748528526740390
->>>>>>> 2c05de4f874d661cd4419b06f44460bcae314535:Assets/Scenes/Level2.unity
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-<<<<<<< HEAD:Assets/Scenes/SampleScene.unity
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_RootOrder
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -9.882074
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.3128414
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1.230268
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945742, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: m_Name
-      value: LevelManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521669339715945743, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-      propertyPath: currentCheckpoint
-      value: 
-      objectReference: {fileID: 470211590}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
-=======
     - target: {fileID: 6523748528285507697, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
       propertyPath: m_RootOrder
       value: 31
@@ -3615,7 +3540,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
->>>>>>> 2c05de4f874d661cd4419b06f44460bcae314535:Assets/Scenes/Level2.unity
 --- !u!1001 &9106466834466275916
 PrefabInstance:
   m_ObjectHideFlags: 0

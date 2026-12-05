@@ -781,6 +781,7 @@ GameObject:
   - component: {fileID: 401888251}
   - component: {fileID: 401888253}
   - component: {fileID: 401888252}
+  - component: {fileID: 401888254}
   m_Layer: 0
   m_Name: Molten pool 2 (trigger)
   m_TagString: Untagged
@@ -881,6 +882,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &401888254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401888250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c048c6cedd1015f44a6da836c7b5ab99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &458285641
 GameObject:
   m_ObjectHideFlags: 0
@@ -1336,6 +1349,63 @@ MonoBehaviour:
   heatWarning: {fileID: 0}
   sizzleSound: {fileID: 0}
   wingsOff: 0
+--- !u!1001 &660729020
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_RootOrder
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.882074
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.3128414
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.230268
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945740, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4521669339715945742, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
+      propertyPath: m_Name
+      value: LevelManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ba00d9f6a1156b64cabd7d04105b88e3, type: 3}
 --- !u!1001 &698556916
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2285,6 +2355,7 @@ GameObject:
   - component: {fileID: 1082554461}
   - component: {fileID: 1082554463}
   - component: {fileID: 1082554462}
+  - component: {fileID: 1082554464}
   m_Layer: 0
   m_Name: Molten pool 1 (trigger)
   m_TagString: Untagged
@@ -2385,6 +2456,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1082554464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082554460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c048c6cedd1015f44a6da836c7b5ab99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1107632373
 GameObject:
   m_ObjectHideFlags: 0

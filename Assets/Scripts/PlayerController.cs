@@ -194,6 +194,8 @@ public class PlayerController : MonoBehaviour
                 if (hit.isTrigger) continue;   
                 HopliteEnemy hoplite = hit.GetComponent<HopliteEnemy>();
                 if (hoplite != null) hoplite.TakeHit(transform.position);
+                LaurelArcher archer = hit.GetComponent<LaurelArcher>();
+                if (archer != null) archer.TakeHit();
             }
         }
       

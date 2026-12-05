@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
+    public Sprite litSprite;   // workbench_lit: shown once Icarus reaches the bench
+
     // Start is called before the first frame update
     void Start()
     {
@@ -14,6 +16,10 @@ public class Checkpoint : MonoBehaviour
         if(other.tag == "Player")
         {
             FindObjectOfType<LevelManager>().currentCheckpoint = gameObject;
+            if (litSprite != null)
+            {
+                GetComponent<SpriteRenderer>().sprite = litSprite;
+            }
         }
     }
 

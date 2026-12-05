@@ -14,6 +14,9 @@ public class PlayerController : MonoBehaviour
     public LayerMask WhatIsGround;
     private  bool isGrounded;
     private Animator anim;
+    public KeyCode AttackKey = KeyCode.K;
+    public float attackRange = 0.9f;   // reach of the sword in front of Icarus
+    private float attackingUntil;
 
     // Start is called before the first frame update
     void Start()
@@ -59,6 +62,27 @@ public class PlayerController : MonoBehaviour
         }
         // update Speed every frame so Running can go back to Idle
         anim.SetFloat("Speed", Mathf.Abs(GetComponent<Rigidbody2D>().velocity.x));
+
+        // sword attack
+        if (Input.GetKeyDown(AttackKey) && Time.time >= attackingUntil)
+        {
+            anim.Play("IcarusAttack", 0, 0f);
+            attackingUntil = Time.time + 0.3f;
+            float facing = GetComponent<SpriteRenderer>().flipX ? -1 : 1;
+            Vector2 swordPoint = (Vector2)transform.position + new Vector2(facing * 0.8f, 0.75f);
+            foreach (Collider2D hit in Physics2D.OverlapCircleAll(swordPoint, attackRange))
+            {
+                if (hit.isTrigger) continue;   // only hit an enemy's body, once
+                HopliteEnemy hoplite = hit.GetComponent<HopliteEnemy>();
+                if (hoplite != null) hoplite.TakeHit(transform.position);
+            }
+        }
+        // after the swing, go back to Idle (the Animator's arrows take over from there)
+        if (attackingUntil > 0 && Time.time >= attackingUntil)
+        {
+            attackingUntil = 0;
+            anim.Play("Idle");
+        }
     }
     void Jump()
     {

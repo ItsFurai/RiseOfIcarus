@@ -21,7 +21,7 @@ public class PlayerController : MonoBehaviour
     private float doubleJumpUntil;
 
     // ---------- Wing abilities ----------
-    [Header("Unlocked abilities")]
+   
     public bool hasDoubleJump = true;   // Level 1 reward
     public bool hasAirDash;             // Level 2 reward
     public bool hasWindSlash;           // Level 3 reward
@@ -29,19 +29,16 @@ public class PlayerController : MonoBehaviour
     public bool hasWingBeat;            // Level 5 reward
     public bool hasCrownPiece;          // Level 6: no new move, the wings are complete
 
-    [Header("Ability keys")]
     public KeyCode dashKey = KeyCode.LeftShift;
     public KeyCode windSlashKey = KeyCode.L;
     public KeyCode upKey = KeyCode.W;   // hold W + Space in the air = wing beat
 
-    [Header("Ability settings")]
     public float dashSpeed = 18f;
     public float dashTime = 0.15f;
     public float glideFallSpeed = 1.5f;  // the fastest the player falls while gliding
     public float wingBeatSpeed = 16f;
     public float wingBeatTime = 0.25f;
 
-    [Header("Wind Slash")]
     public Transform shootingPoint;      // empty child of the player, placed near the hand
     public GameObject windSlashPrefab;   // the projectile prefab (has the WindSlash script)
     public float windSlashCooldown = 0.5f;
@@ -272,7 +269,7 @@ public class PlayerController : MonoBehaviour
         Instantiate(windSlashPrefab, shootingPoint.position, shootingPoint.rotation);
 
         // reuses the attack timer so the animation goes back to Idle afterwards
-        PlayAnim("IcarusWindSlash");
+        PlayAnim("IcarusAttack");
         attackingUntil = Time.time + 0.3f;
     }
 

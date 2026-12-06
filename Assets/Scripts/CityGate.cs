@@ -52,7 +52,6 @@ public class CityGate : MonoBehaviour
             // next scene in File > Build Settings
             int next = SceneManager.GetActiveScene().buildIndex + 1;
             if (next < SceneManager.sceneCountInBuildSettings) SceneManager.LoadScene(next);
-            else Debug.Log("Level finished! Add the next level in File > Build Settings.");
         }
     }
 

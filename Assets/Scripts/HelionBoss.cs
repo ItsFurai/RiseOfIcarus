@@ -129,7 +129,8 @@ public class HelionBoss : MonoBehaviour
         else if (Time.time >= chargeAt)
         {
             charging = true;
-            chargeDir = sr.flipX ? 1 : -1;
+            chargeDir = -1;
+            if (sr.flipX) chargeDir = 1;
             lastX = rb.position.x;
             lastMoveTime = Time.time;
             anim.Play("HelionCharge");

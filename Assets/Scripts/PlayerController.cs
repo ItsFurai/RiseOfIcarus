@@ -27,6 +27,7 @@ public class PlayerController : MonoBehaviour
     public bool hasWindSlash;           // Level 3 reward
     public bool hasGlide;               // Level 4 reward
     public bool hasWingBeat;            // Level 5 reward
+    public bool hasCrownPiece;          // Level 6: no new move, the wings are complete
 
     [Header("Ability keys")]
     public KeyCode dashKey = KeyCode.LeftShift;
@@ -188,7 +189,8 @@ public class PlayerController : MonoBehaviour
             anim.Play("IcarusAttack", 0, 0f);
             AudioManager.Play("sfx_sword_slash");
             attackingUntil = Time.time + 0.3f;
-            float facing = GetComponent<SpriteRenderer>().flipX ? -1 : 1;
+            float facing = 1;
+            if (sr.flipX) facing = -1;
             Vector2 swordPoint = (Vector2)transform.position + new Vector2(facing * 0.8f, 0.75f);
             foreach (Collider2D hit in Physics2D.OverlapCircleAll(swordPoint, attackRange))
             {
@@ -226,7 +228,8 @@ public class PlayerController : MonoBehaviour
         if (stats != null) stats.dashInvincible = true;   // the dash dodges hits
         actionTimer = dashTime;
         rb.gravityScale = 0;      // fly straight, no falling
-        float direction = sr.flipX ? -1 : 1;
+        float direction = 1;
+        if (sr.flipX) direction = -1;
         rb.velocity = new Vector2(direction * dashSpeed, 0);
         PlayAnim("IcarusDash");
     }
@@ -250,7 +253,8 @@ public class PlayerController : MonoBehaviour
         if (stats != null) stats.dashInvincible = false;
         rb.gravityScale = normalGravity;
         rb.velocity = Vector2.zero;
-        PlayAnim(isGrounded ? "Idle" : "Jump");
+        if (isGrounded) PlayAnim("Idle");
+        else PlayAnim("Jump");
     }
 
     void WindSlash()
@@ -260,7 +264,8 @@ public class PlayerController : MonoBehaviour
 
         // keep the shooting point on the side the player is facing
         Vector3 point = shootingPoint.localPosition;
-        point.x = Mathf.Abs(point.x) * (sr.flipX ? -1 : 1);
+        point.x = Mathf.Abs(point.x);
+        if (sr.flipX) point.x = -point.x;
         shootingPoint.localPosition = point;
 
         // bullet prefab + position and rotation of the shooting point
@@ -291,6 +296,7 @@ public class PlayerController : MonoBehaviour
             case "windSlash":  hasWindSlash = true;  break;
             case "glide":      hasGlide = true;      break;
             case "wingBeat":   hasWingBeat = true;   break;
+            case "crown":      hasCrownPiece = true; break;
         }
     }
 }

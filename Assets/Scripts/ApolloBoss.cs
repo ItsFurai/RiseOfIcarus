@@ -103,7 +103,7 @@ public class ApolloBoss : MonoBehaviour
         // the crown breaks: wait until Icarus takes the last wing piece
         anim.Play("ApolloCrown");
         GameObject piece = Instantiate(wingPiecePrefab, crownSpawn.position, Quaternion.identity);
-        piece.GetComponent<WingPiece>().unlocks = "";   // no new move, the wings are complete
+        piece.GetComponent<WingPiece>().unlocks = "crown";   // no new move, the wings are complete
         while (piece != null) yield return null;
 
         // ---------- Phase 3: Sun Chariot ----------
@@ -114,7 +114,7 @@ public class ApolloBoss : MonoBehaviour
         box.offset = Vector2.zero;
         box.size = new Vector2(5, 3);
         StartCoroutine(LiftIcarus());
-        yield return MoveTo(new Vector2(70, 14));
+        yield return MoveTo(new Vector2(70, 14), moveSpeed);
         while (health > 0) yield return ChariotTurn();
 
         yield return Defeated();
@@ -125,12 +125,12 @@ public class ApolloBoss : MonoBehaviour
         yield return MoveNearIcarus();
         anim.speed = 0.5f;                              // one shot per second
         anim.Play("ApolloBow", 0, 0f);
-        yield return new WaitForSeconds(0.67f);         // drawing the bow
         for (int i = 0; i < 3; i++)
         {
+            yield return new WaitForSeconds(0.67f);     // drawing the bow
             FaceIcarus();
             Shoot(sunArrowPrefab, "sfx_arrow");
-            yield return new WaitForSeconds(i < 2 ? 1f : 0.33f);
+            yield return new WaitForSeconds(0.33f);
         }
         anim.speed = 1;
         anim.Play("Apollo_Idle");                       // reloading
@@ -164,8 +164,9 @@ public class ApolloBoss : MonoBehaviour
     IEnumerator ChariotTurn()
     {
         // fly up high, to the side of Icarus with more room
-        float side = player.transform.position.x < 64 ? 6 : -6;
-        yield return MoveTo(new Vector2(player.transform.position.x + side, 14));
+        float side = 6;
+        if (player.transform.position.x > 64) side = -6;
+        yield return MoveTo(new Vector2(player.transform.position.x + side, 14), moveSpeed);
         FaceIcarus();
         yield return new WaitForSeconds(1.2f);          // warning
 
@@ -178,7 +179,7 @@ public class ApolloBoss : MonoBehaviour
         diving = false;
 
         // rest just above the platforms
-        yield return MoveTo(target + Vector2.up * 3.5f);
+        yield return MoveTo(target + Vector2.up * 3.5f, moveSpeed);
         yield return Opening();
     }
 
@@ -232,7 +233,9 @@ public class ApolloBoss : MonoBehaviour
     void Shoot(GameObject prefab, string sound)
     {
         AudioManager.Play(sound);
-        Vector3 from = transform.position + new Vector3(sr.flipX ? -1 : 1, 1.7f, 0);
+        float dir = 1;
+        if (sr.flipX) dir = -1;
+        Vector3 from = transform.position + new Vector3(dir, 1.7f, 0);
         Vector3 to = player.transform.position + Vector3.up * 0.7f;
         GameObject shot = Instantiate(prefab, from, Quaternion.identity);
         shot.transform.right = (Vector2)(to - from);    // point it at Icarus
@@ -249,19 +252,24 @@ public class ApolloBoss : MonoBehaviour
     {
         anim.Play("Apollo_Idle");
         Vector2 best = spots[0];
+        float bestDifference = 100;
         foreach (Vector2 spot in spots)
         {
-            float x = player.transform.position.x;
-            if (Mathf.Abs(Mathf.Abs(spot.x - x) - 7.5f) < Mathf.Abs(Mathf.Abs(best.x - x) - 7.5f)) best = spot;
+            float distance = Mathf.Abs(spot.x - player.transform.position.x);
+            float difference = Mathf.Abs(distance - 7.5f);
+            if (difference < bestDifference)
+            {
+                best = spot;
+                bestDifference = difference;
+            }
         }
-        yield return MoveTo(best);
+        yield return MoveTo(best, moveSpeed);
         FaceIcarus();
         yield return new WaitForSeconds(0.5f);
     }
 
-    IEnumerator MoveTo(Vector2 target, float speed = 0)
+    IEnumerator MoveTo(Vector2 target, float speed)
     {
-        if (speed == 0) speed = moveSpeed;
         if (phase < 4 && target.x != transform.position.x) sr.flipX = target.x < transform.position.x;
         while ((Vector2)transform.position != target)
         {

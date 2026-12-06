@@ -53,7 +53,8 @@ public class LaurelArcher : MonoBehaviour
     {
         anim.Play("ArcherShoot", 0, 0f);
         AudioManager.Play("sfx_arrow");
-        float dir = sr.flipX ? 1 : -1;
+        float dir = -1;
+        if (sr.flipX) dir = 1;
         Vector3 bow = transform.position + new Vector3(dir * 0.6f, 0.87f, 0);
         GameObject arrow = Instantiate(arrowPrefab, bow, Quaternion.identity);
         arrow.GetComponent<Arrow>().direction = dir;

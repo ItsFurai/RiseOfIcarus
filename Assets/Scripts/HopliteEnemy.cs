@@ -78,7 +78,8 @@ public class HopliteEnemy : EnemyController
         {
             if (box.isTrigger)
             {
-                float side = sr.flipX ? 1 : -1;
+                float side = -1;
+                if (sr.flipX) side = 1;
                 box.offset = new Vector2(Mathf.Abs(box.offset.x) * side, box.offset.y);
             }
         }
@@ -116,9 +117,10 @@ public class HopliteEnemy : EnemyController
         if (Time.time < attackingUntil) return;
 
         // turn around if there is no ground just in front of his feet
-        float dir = sr.flipX ? 1 : -1;
+        float dir = -1;
+        if (sr.flipX) dir = 1;
         Bounds b = GetComponent<Collider2D>().bounds;
-        Vector2 ahead = new Vector2(dir > 0 ? b.max.x + 0.05f : b.min.x - 0.05f, b.min.y + 0.1f);
+        Vector2 ahead = new Vector2(b.center.x + dir * (b.extents.x + 0.05f), b.min.y + 0.1f);
         if (!Physics2D.Raycast(ahead, Vector2.down, 0.4f, LayerMask.GetMask("Ground")))
         {
             Flip();

@@ -32,12 +32,13 @@ public class EnemyController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float dir = sr.flipX ? -1 : 1;
+        float dir = 1;
+        if (sr.flipX) dir = -1;
         transform.Translate(dir * maxSpeed * Time.deltaTime, 0, 0);
 
         // Look just ahead of the front-bottom edge; if there's no ground, turn around
         Bounds b = GetComponent<Collider2D>().bounds;
-        Vector2 ahead = new Vector2(dir > 0 ? b.max.x + 0.05f : b.min.x - 0.05f, b.min.y);
+        Vector2 ahead = new Vector2(b.center.x + dir * (b.extents.x + 0.05f), b.min.y);
         if (!Physics2D.Raycast(ahead, Vector2.down, 0.2f))
         {
             Flip();

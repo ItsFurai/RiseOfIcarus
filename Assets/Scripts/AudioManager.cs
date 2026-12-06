@@ -56,7 +56,8 @@ public class AudioManager : MonoBehaviour
     public static void BossFight(bool fighting)
     {
         if (Instance == null) return;
-        Instance.PlayMusic(fighting ? Instance.bossMusic : Instance.levelMusic);
+        if (fighting) Instance.PlayMusic(Instance.bossMusic);
+        else Instance.PlayMusic(Instance.levelMusic);
     }
 
     // AudioManager.Play("sfx_jump"); finds the clip with that name and plays it.

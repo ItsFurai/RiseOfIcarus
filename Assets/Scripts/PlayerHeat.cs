@@ -56,7 +56,8 @@ public class PlayerHeat : MonoBehaviour
         if (hot && !warned && sizzleSound != null) sizzleSound.Play();
         warned = hot;
         if (heatWarning != null) heatWarning.SetActive(hot);
-        sr.color = hot ? new Color(1f, 0.6f, 0.5f) : Color.white;
+        if (hot) sr.color = new Color(1f, 0.6f, 0.5f);
+        else sr.color = Color.white;
 
         // 3. overheated at 100%
         if (heat >= 100f)

@@ -2649,6 +2649,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1361564932}
   - component: {fileID: 1361564931}
+  - component: {fileID: 1361564933}
   m_Layer: 0
   m_Name: prop_city_gate
   m_TagString: Untagged
@@ -2723,6 +2724,20 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 37
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1361564933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361564930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6adec781df4d9e80f5378bc41ce2fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  openSprite: {fileID: 21300000, guid: 0225885ed63e4a43899e4d4204100ffa, type: 3}
+  fadeTime: 1.5
 --- !u!1 &1407983100
 GameObject:
   m_ObjectHideFlags: 0
@@ -4798,6 +4813,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6523748528285507696, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6523748528285507697, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
       propertyPath: m_RootOrder
       value: 31

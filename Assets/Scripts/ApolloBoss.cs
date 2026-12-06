@@ -89,7 +89,7 @@ public class ApolloBoss : MonoBehaviour
         cam.minX = cam.transform.position.x;
         cam.maxX = 71;
         FindObjectOfType<LevelManager>().currentCheckpoint = arenaStart.gameObject;
-        AudioManager.BossFight(true);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayMusic(AudioManager.Instance.apolloMusic);
 
         // ---------- Phase 1: Bow ----------
         health = hitsPerPhase;

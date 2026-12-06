@@ -242,6 +242,7 @@ MonoBehaviour:
   sfxSource: {fileID: 1000000000000000004}
   levelMusic: {fileID: 8300000, guid: 20839727763c4c47a5e3309a2b7335e4, type: 3}
   bossMusic: {fileID: 8300000, guid: 55365efd053e414d834e38dbdc54cd4e, type: 3}
+  apolloMusic: {fileID: 8300000, guid: 5ee96ab5b0b6437480fa0eb203ae032a, type: 3}
   sfxClips:
   - {fileID: 8300000, guid: cc3e356d66bb4621b83eb64f04d8cfb0, type: 3}
   - {fileID: 8300000, guid: 0fb27e81e8214a6eb5b2f0a4408ca09d, type: 3}

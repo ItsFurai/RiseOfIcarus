@@ -13,6 +13,7 @@ public class AudioManager : MonoBehaviour
 
     public AudioClip levelMusic;      // background music
     public AudioClip bossMusic;       // plays during the Helion fight
+    public AudioClip apolloMusic;     // plays during the Apollo fight
     public AudioClip[] sfxClips;      // every sound effect in the game
     public AudioClip[] variousSFX;    // used by PlayRandomSFX
 

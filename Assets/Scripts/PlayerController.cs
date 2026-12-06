@@ -199,6 +199,8 @@ public class PlayerController : MonoBehaviour
                 if (archer != null) archer.TakeHit();
                 HelionBoss helion = hit.GetComponent<HelionBoss>();
                 if (helion != null) helion.TakeHit();
+                ApolloBoss apollo = hit.GetComponent<ApolloBoss>();
+                if (apollo != null) apollo.TakeHit();
             }
         }
       

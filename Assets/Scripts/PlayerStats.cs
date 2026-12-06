@@ -38,6 +38,7 @@ public class PlayerStats : MonoBehaviour
         if(!isImmune && !dashInvincible)
         {
             health -= damage;
+            AudioManager.Play("sfx_hurt");
             if(health <=0)
             health = 0;
             if(lives>0 && health == 0)

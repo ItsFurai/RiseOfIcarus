@@ -28,6 +28,9 @@ public class HelionBoss : MonoBehaviour
     float chargeAt;       // when the next charge starts (0 = not counting yet)
     float stunnedUntil;
     float nextSweep;
+    bool awake;           // true once the fight has started
+    float lastX;          // these two notice when a charge is blocked
+    float lastMoveTime;
 
     void Start()
     {
@@ -37,10 +40,11 @@ public class HelionBoss : MonoBehaviour
         player = FindObjectOfType<PlayerController>().transform;
 
         // Helion and Icarus pass through each other (no pushing or sticking).
+        // InChildren matters: Icarus's GroundCheck has its own solid box.
         // The charge still hurts: see the check in Update.
         foreach (Collider2D mine in GetComponents<Collider2D>())
         {
-            foreach (Collider2D his in player.GetComponents<Collider2D>())
+            foreach (Collider2D his in player.GetComponentsInChildren<Collider2D>())
             {
                 Physics2D.IgnoreCollision(mine, his);
             }
@@ -69,19 +73,49 @@ public class HelionBoss : MonoBehaviour
             {
                 FindObjectOfType<PlayerStats>().TakeDamage(1);
             }
+
+            // safety net: something is blocking him, so end the charge
+            if (Mathf.Abs(rb.position.x - lastX) > 0.5f)
+            {
+                lastX = rb.position.x;
+                lastMoveTime = Time.time;
+            }
+            else if (Time.time - lastMoveTime > 0.3f)
+            {
+                GetStunned();
+            }
             return;
         }
 
         // standing: face Icarus (the art faces left, so flipX = true means facing right)
         rb.velocity = new Vector2(0, rb.velocity.y);
         float toPlayer = player.position.x - transform.position.x;
-        sr.flipX = toPlayer > 0;
-        if (Mathf.Abs(toPlayer) > wakeUpRange) return;
+        float distance = Mathf.Abs(toPlayer);
+        if (distance > 0.3f) sr.flipX = toPlayer > 0;   // no flickering when Icarus is inside him
+
+        // wake up when Icarus comes close, rest only when he is far away (he died and respawned)
+        if (!awake && distance < wakeUpRange)
+        {
+            awake = true;
+            AudioManager.BossFight(true);    // boss music
+        }
+        if (awake && distance > 30f)
+        {
+            awake = false;
+            AudioManager.BossFight(false);   // back to the level music
+        }
+        if (!awake)
+        {
+            chargeAt = 0;
+            return;
+        }
 
         // too close: spear sweep
-        if (Mathf.Abs(toPlayer) < sweepRange && Time.time >= nextSweep)
+        float above = player.position.y - transform.position.y;
+        if (distance < sweepRange && above < 1.5f && Time.time >= nextSweep)
         {
             anim.Play("HelionSweep", 0, 0f);
+            AudioManager.Play("sfx_sword_slash");
             FindObjectOfType<PlayerStats>().TakeDamage(1);
             nextSweep = Time.time + sweepCooldown;
             Invoke("BackToIdle", 0.4f);
@@ -96,31 +130,34 @@ public class HelionBoss : MonoBehaviour
         {
             charging = true;
             chargeDir = sr.flipX ? 1 : -1;
+            lastX = rb.position.x;
+            lastMoveTime = Time.time;
             anim.Play("HelionCharge");
+            AudioManager.Play("sfx_dash");
         }
     }
 
     // Stay (not Enter) so it also works when he is already touching the pillar
-    // and charges into it again
     void OnCollisionStay2D(Collision2D other)
     {
-        if (dead) return;
+        if (dead || !charging || other.gameObject.tag != "Pillar") return;
 
-        // ran into a pillar: stunned
-        if (charging && other.gameObject.tag == "Pillar")
-        {
-            charging = false;
-            chargeAt = 0;
-            stunnedUntil = Time.time + stunTime;
-            rb.velocity = Vector2.zero;
-            anim.Play("HelionStunned");
-            Invoke("BackToIdle", stunTime);
-        }
-        // ran into Icarus
-        else if (charging && other.gameObject.tag == "Player")
-        {
-            FindObjectOfType<PlayerStats>().TakeDamage(1);
-        }
+        // only a pillar in front of him counts, not the one he is running away from
+        float toPillar = other.transform.position.x - transform.position.x;
+        if (toPillar * chargeDir > 0) GetStunned();
+    }
+
+    void GetStunned()
+    {
+        charging = false;
+        chargeAt = 0;
+        stunnedUntil = Time.time + stunTime;
+        nextSweep = stunnedUntil + 0.5f;   // gives Icarus time to back away
+        rb.velocity = Vector2.zero;
+        anim.Play("HelionStunned");
+        AudioManager.Play("sfx_crash");
+        CancelInvoke("BackToIdle");        // an old sweep must not end the stun animation
+        Invoke("BackToIdle", stunTime);
     }
 
     void BackToIdle()
@@ -140,12 +177,16 @@ public class HelionBoss : MonoBehaviour
         if (health <= 0)
         {
             dead = true;
+            AudioManager.BossFight(false);
             rb.velocity = Vector2.zero;
             anim.Play("HelionDefeated");
+            AudioManager.Play("sfx_enemy_defeated");
             if (wingPiecePrefab != null)
             {
                 Instantiate(wingPiecePrefab, wingPieceSpawn.position, Quaternion.identity);
             }
+            CityGate gate = FindObjectOfType<CityGate>();
+            if (gate != null) gate.Open();   // castle opens + victory note
             Destroy(gameObject, 1.5f);
         }
     }

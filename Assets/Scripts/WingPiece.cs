@@ -10,6 +10,7 @@ public class WingPiece : MonoBehaviour
         if (other.tag == "Player")
         {
             FindObjectOfType<PlayerController>().UnlockAbility(unlocks);
+            AudioManager.Play("sfx_wing_piece");
             Destroy(gameObject);
         }
     }

@@ -15,7 +15,9 @@ public class Checkpoint : MonoBehaviour
     {
         if(other.tag == "Player")
         {
-            FindObjectOfType<LevelManager>().currentCheckpoint = gameObject;
+            LevelManager level = FindObjectOfType<LevelManager>();
+            if (level.currentCheckpoint != gameObject) AudioManager.Play("sfx_checkpoint");   // only the first touch
+            level.currentCheckpoint = gameObject;
             if (litSprite != null)
             {
                 GetComponent<SpriteRenderer>().sprite = litSprite;

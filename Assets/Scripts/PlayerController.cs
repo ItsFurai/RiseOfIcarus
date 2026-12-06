@@ -186,6 +186,7 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyDown(AttackKey) && Time.time >= attackingUntil)
         {
             anim.Play("IcarusAttack", 0, 0f);
+            AudioManager.Play("sfx_sword_slash");
             attackingUntil = Time.time + 0.3f;
             float facing = GetComponent<SpriteRenderer>().flipX ? -1 : 1;
             Vector2 swordPoint = (Vector2)transform.position + new Vector2(facing * 0.8f, 0.75f);
@@ -209,6 +210,7 @@ public class PlayerController : MonoBehaviour
     }
     void Jump()
     {
+        AudioManager.Play("sfx_jump");
         GetComponent<Rigidbody2D>().velocity = new Vector2(GetComponent<Rigidbody2D>().velocity.x, jumpHeight);
     }
 
@@ -216,6 +218,7 @@ public class PlayerController : MonoBehaviour
 
     void StartDash()
     {
+        AudioManager.Play("sfx_dash");
         canDash = false;          // refilled when touching the ground
         isDashing = true;
         if (stats != null) stats.dashInvincible = true;   // the dash dodges hits
@@ -228,6 +231,7 @@ public class PlayerController : MonoBehaviour
 
     void StartWingBeat()
     {
+        AudioManager.Play("sfx_dash");
         canWingBeat = false;      // refilled when touching the ground
         isWingBeating = true;
         actionTimer = wingBeatTime;
@@ -250,6 +254,7 @@ public class PlayerController : MonoBehaviour
     void WindSlash()
     {
         windSlashTimer = windSlashCooldown;
+        AudioManager.Play("sfx_sword_slash");
 
         // keep the shooting point on the side the player is facing
         Vector3 point = shootingPoint.localPosition;

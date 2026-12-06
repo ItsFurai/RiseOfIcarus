@@ -13,6 +13,7 @@ public class DeadlyFall : MonoBehaviour
     {
         if(other.tag == "Player")
         {
+            AudioManager.Play("sfx_hurt");
             FindObjectOfType<LevelManager>().RespawnPlayer();
         }
     }

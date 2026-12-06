@@ -17,6 +17,7 @@ public class HopliteEnemy : EnemyController
         StartCoroutine(FlashRed());
         if (health <= 0)
         {
+            AudioManager.Play("sfx_enemy_defeated");
             Destroy(gameObject);
         }
     }
@@ -42,7 +43,7 @@ public class HopliteEnemy : EnemyController
             foreach (Collider2D mine in GetComponents<Collider2D>())
             {
                 if (mine.isTrigger) continue;
-                foreach (Collider2D his in player.GetComponents<Collider2D>())
+                foreach (Collider2D his in player.GetComponentsInChildren<Collider2D>())
                 {
                     Physics2D.IgnoreCollision(mine, his);
                 }

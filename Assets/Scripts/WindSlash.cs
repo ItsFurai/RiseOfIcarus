@@ -33,6 +33,7 @@ public class WindSlash : MonoBehaviour
         EmberHarpy harpy = other.GetComponent<EmberHarpy>();
         Chorister chorister = other.GetComponent<Chorister>();
         DiscordantMuse muse = other.GetComponent<DiscordantMuse>();
+        BroodMother brood = other.GetComponent<BroodMother>();
 
         if (hoplite != null) hoplite.TakeHit(transform.position);
         if (archer != null) archer.TakeHit();
@@ -43,8 +44,9 @@ public class WindSlash : MonoBehaviour
         if (harpy != null) harpy.TakeHit();
         if (chorister != null) chorister.TakeHit();
         if (muse != null) muse.TakeHit();
+        if (brood != null) brood.TakeHit();
 
-        if (harpy != null || chorister != null || muse != null) Destroy(gameObject);
+        if (harpy != null || chorister != null || muse != null || brood != null) Destroy(gameObject);
 
         bool hitEnemy = hoplite != null || archer != null || helion != null || apollo != null || sentinel != null || core != null;
         if (hitEnemy || other.gameObject.layer == LayerMask.NameToLayer("Ground"))

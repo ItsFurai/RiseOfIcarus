@@ -33,6 +33,7 @@ public class PlayerController : MonoBehaviour
 
     public float dashSpeed = 18f;
     public float dashTime = 0.15f;
+    public float dashCooldown = 0.6f;
     public float glideFallSpeed = 1.5f;
     public float updraftSpeed = 5f;
     public bool inUpdraft;
@@ -55,6 +56,7 @@ public class PlayerController : MonoBehaviour
     private bool isGliding;
     private float actionTimer;
     private float windSlashTimer;
+    private float dashTimer;
 
     void Start()
     {
@@ -74,6 +76,7 @@ public class PlayerController : MonoBehaviour
         anim.SetFloat ( "Height", GetComponent<Rigidbody2D>().velocity.y);
         anim.SetBool("isGrounded", isGrounded);
         windSlashTimer -= Time.deltaTime;
+        dashTimer -= Time.deltaTime;
 
         if (isGrounded) usedDoubleJump = false;
 
@@ -119,7 +122,7 @@ public class PlayerController : MonoBehaviour
             anim.Play("Jump");
         }
 
-        if (Input.GetKeyDown(dashKey) && hasAirDash && canDash)
+        if (Input.GetKeyDown(dashKey) && hasAirDash && canDash && dashTimer <= 0)
         {
             StartDash();
             return;
@@ -191,6 +194,12 @@ public class PlayerController : MonoBehaviour
                 if (sentinel != null) sentinel.TakeHit(transform.position);
                 ColossusCore core = hit.GetComponent<ColossusCore>();
                 if (core != null) core.TakeHit();
+                EmberHarpy harpy = hit.GetComponent<EmberHarpy>();
+                if (harpy != null) harpy.TakeHit();
+                Chorister chorister = hit.GetComponent<Chorister>();
+                if (chorister != null) chorister.TakeHit();
+                DiscordantMuse muse = hit.GetComponent<DiscordantMuse>();
+                if (muse != null) muse.TakeHit();
             }
         }
 
@@ -210,6 +219,7 @@ public class PlayerController : MonoBehaviour
     {
         AudioManager.Play("sfx_dash");
         canDash = false;
+        dashTimer = dashCooldown;
         isDashing = true;
         if (stats != null) stats.dashInvincible = true;
         actionTimer = dashTime;

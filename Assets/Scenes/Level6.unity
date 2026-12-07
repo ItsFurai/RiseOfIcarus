@@ -4819,8 +4819,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 785c27ce95cfac2429cf741efc0653bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hitsPerPhase: 1
-  openTime: 20
+  hitsPerPhase: 3
+  openTime: 2.5
   moveSpeed: 14
   diveSpeed: 12
   spots:

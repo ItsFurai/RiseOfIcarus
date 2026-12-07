@@ -15,6 +15,8 @@ public class GildedColossus : MonoBehaviour
     public Transform fightStart;
     public GameObject wingPiecePrefab;
     public Transform wingPieceSpawn;
+    public SkyGate gate;
+    public float sinkSpeed = 4f;
 
     bool fighting;
     SpriteRenderer sr;
@@ -91,7 +93,14 @@ public class GildedColossus : MonoBehaviour
         piece.GetComponent<WingPiece>().unlocks = "wingBeat";
         while (piece != null) yield return null;
 
-        yield return new WaitForSeconds(1.5f);
-        gameObject.AddComponent<FadeOut>();
+        yield return new WaitForSeconds(1f);
+        AudioManager.Play("sfx_crash");
+        while (transform.position.y > -10)
+        {
+            transform.position += Vector3.down * sinkSpeed * Time.deltaTime;
+            yield return null;
+        }
+        gate.Open();
+        gameObject.SetActive(false);
     }
 }

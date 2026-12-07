@@ -441,5 +441,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000005, guid: e8c23a748e174d4bb1b77086c8c09698, type: 3}
+      propertyPath: levelMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 9719204dbc964a8cb7fc900f0b702fe8, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e8c23a748e174d4bb1b77086c8c09698, type: 3}

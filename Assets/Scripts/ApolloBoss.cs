@@ -228,19 +228,13 @@ public class ApolloBoss : MonoBehaviour
     IEnumerator MoveNearIcarus()
     {
         anim.Play("Apollo_Idle");
-        Vector2 best = spots[0];
-        float bestDifference = 100;
+        Vector2 target = transform.position;
         foreach (Vector2 spot in spots)
         {
             float distance = Mathf.Abs(spot.x - player.transform.position.x);
-            float difference = Mathf.Abs(distance - 7.5f);
-            if (difference < bestDifference)
-            {
-                best = spot;
-                bestDifference = difference;
-            }
+            if (distance > 3 && distance < 13) target = spot;
         }
-        yield return MoveTo(best, moveSpeed);
+        yield return MoveTo(target, moveSpeed);
         FaceIcarus();
         yield return new WaitForSeconds(0.5f);
     }

@@ -1243,7 +1243,10 @@ MonoBehaviour:
   upKey: 119
   dashSpeed: 18
   dashTime: 0.15
+  dashCooldown: 0.6
   glideFallSpeed: 1.5
+  updraftSpeed: 5
+  inUpdraft: 0
   wingBeatSpeed: 16
   wingBeatTime: 0.25
   shootingPoint: {fileID: 0}
@@ -1265,7 +1268,7 @@ Rigidbody2D:
   m_Mass: 7
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 1.5
   m_Material: {fileID: 0}
   m_Interpolate: 1
   m_SleepingMode: 1
@@ -1426,6 +1429,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   litSprite: {fileID: 0}
+  hint: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -5420,10 +5424,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: CheckpointBench
       objectReference: {fileID: 0}
-    - target: {fileID: 7301500000000000006, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
-      propertyPath: m_Text
-      value: "Make Captain Helion charge\ninto a pillar, then strike."
-      objectReference: {fileID: 0}
     - target: {fileID: 7301500000000000002, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.084
@@ -5431,6 +5431,12 @@ PrefabInstance:
     - target: {fileID: 7301500000000000002, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.281
+      objectReference: {fileID: 0}
+    - target: {fileID: 7301500000000000006, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
+      propertyPath: m_Text
+      value: 'Make Captain Helion charge
+
+        into a pillar, then strike.'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}

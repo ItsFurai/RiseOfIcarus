@@ -202,6 +202,8 @@ public class PlayerController : MonoBehaviour
                 if (muse != null) muse.TakeHit();
                 BroodMother brood = hit.GetComponent<BroodMother>();
                 if (brood != null) brood.TakeHit();
+                PythonSpawn snake = hit.GetComponent<PythonSpawn>();
+                if (snake != null) snake.TakeHit();
             }
         }
 

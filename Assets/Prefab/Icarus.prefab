@@ -132,7 +132,7 @@ Rigidbody2D:
   m_Mass: 7
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 2
   m_Material: {fileID: 0}
   m_Interpolate: 1
   m_SleepingMode: 0
@@ -160,8 +160,29 @@ MonoBehaviour:
   WhatIsGround:
     serializedVersion: 2
     m_Bits: 8
+  AttackKey: 107
+  attackRange: 0.9
+  hasDoubleJump: 1
+  hasAirDash: 0
+  hasWindSlash: 0
+  hasGlide: 0
+  hasWingBeat: 0
+  hasCrownPiece: 0
+  dashKey: 304
+  windSlashKey: 108
+  upKey: 119
+  dashSpeed: 18
+  dashTime: 0.15
+  dashCooldown: 0.6
+  glideFallSpeed: 1.5
+  updraftSpeed: 5
+  inUpdraft: 0
+  wingBeatSpeed: 16
+  wingBeatTime: 0.25
   shootingPoint: {fileID: 7400000000000000112}
   windSlashPrefab: {fileID: 7300000000000000001, guid: 0ba16058a547419cb12c165d8008ede6, type: 3}
+  windSlashCooldown: 0.5
+  sr: {fileID: 0}
 --- !u!95 &3094226058091532467
 Animator:
   serializedVersion: 4
@@ -199,6 +220,7 @@ MonoBehaviour:
   flickerDuration: 0.1
   isImmune: 0
   immunityDuration: 1.5
+  dashInvincible: 0
 --- !u!1 &3094226058284275448
 GameObject:
   m_ObjectHideFlags: 0

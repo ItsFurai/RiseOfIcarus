@@ -5420,6 +5420,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: CheckpointBench
       objectReference: {fileID: 0}
+    - target: {fileID: 7301500000000000006, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
+      propertyPath: m_Text
+      value: "Make Captain Helion charge\ninto a pillar, then strike."
+      objectReference: {fileID: 0}
+    - target: {fileID: 7301500000000000002, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.084
+      objectReference: {fileID: 0}
+    - target: {fileID: 7301500000000000002, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.281
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3e7fb70a64707284987962a8f7cb136b, type: 3}
 --- !u!1001 &9106466834466275916

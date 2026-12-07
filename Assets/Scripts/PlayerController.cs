@@ -200,6 +200,8 @@ public class PlayerController : MonoBehaviour
                 if (chorister != null) chorister.TakeHit();
                 DiscordantMuse muse = hit.GetComponent<DiscordantMuse>();
                 if (muse != null) muse.TakeHit();
+                BroodMother brood = hit.GetComponent<BroodMother>();
+                if (brood != null) brood.TakeHit();
             }
         }
 

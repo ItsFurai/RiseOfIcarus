@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class LevelExit : MonoBehaviour
 {
+    public bool needsDoubleJump;
     public bool needsWindSlash;
     bool leaving;
 
@@ -11,6 +12,7 @@ public class LevelExit : MonoBehaviour
 
         PlayerController player = other.GetComponent<PlayerController>();
         bool ready = player.hasGlide;
+        if (needsDoubleJump) ready = player.hasDoubleJump;
         if (needsWindSlash) ready = player.hasWindSlash;
         if (ready)
         {

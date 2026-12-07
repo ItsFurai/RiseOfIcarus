@@ -1,15 +1,10 @@
 using System.Collections;
 using UnityEngine;
 
-// Apollo, the final boss (GDD): three phases, 3 hits each.
-//   1 Bow:     shoots 3 sun arrows (hide behind a pillar), then reloads  -> hit him
-//   2 Lyre:    sound ring, then the mirror beam (jump over it)           -> hit him after the chord
-//   3 Chariot: hovers up high, dives at Icarus, then rests low           -> jump up and hit him
-// He can only be hit while he is tinted blue.
 public class ApolloBoss : MonoBehaviour
 {
     public int hitsPerPhase = 3;
-    public float openTime = 2.5f;        // how long he can be hit after each attack
+    public float openTime = 2.5f;
     public float moveSpeed = 14f;
     public float diveSpeed = 12f;
     public Vector2[] spots = { new Vector2(51.5f, 0), new Vector2(59, 0), new Vector2(67, 0), new Vector2(76.5f, 0.64f) };
@@ -18,16 +13,16 @@ public class ApolloBoss : MonoBehaviour
     public GameObject sunArrowPrefab;
     public GameObject soundRingPrefab;
     public GameObject wingPiecePrefab;
-    public Sprite fallSprite;            // apollo_defeated_fall
+    public Sprite fallSprite;
 
     [Header("Scene objects")]
-    public Transform arenaStart;         // the fight starts when Icarus passes it, he respawns here
-    public GameObject arenaWall;         // closes behind Icarus
+    public Transform arenaStart;
+    public GameObject arenaWall;
     public GameObject mirrorBeam;
-    public Transform crownSpawn;         // where wing piece 6 appears
-    public Transform skyStart;           // the platform Icarus is lifted to in phase 3
+    public Transform crownSpawn;
+    public Transform skyStart;
 
-    int phase;                           // 0 = still on the throne
+    int phase;
     int health;
     bool canBeHit;
     bool wasHit;
@@ -52,7 +47,7 @@ public class ApolloBoss : MonoBehaviour
 
     void Update()
     {
-        if (player == null)              // game over
+        if (player == null)
         {
             StopAllCoroutines();
             return;
@@ -64,17 +59,14 @@ public class ApolloBoss : MonoBehaviour
             StartCoroutine(Fight());
         }
 
-        // slide the camera limits: whole arena on screen, then up to the sky in phase 3
         if (phase > 0) cam.minX = Mathf.MoveTowards(cam.minX, 57, 5 * Time.deltaTime);
         if (phase >= 3) cam.minY = Mathf.MoveTowards(cam.minY, 13.4f, 10 * Time.deltaTime);
 
-        // the dive hurts
         if (diving && box.bounds.Intersects(player.GetComponent<Collider2D>().bounds))
         {
             player.GetComponent<PlayerStats>().TakeDamage(1);
         }
 
-        // fell off the sky platforms: lose 1 health and get lifted back up
         if (phase >= 3 && !lifting && player.transform.position.y < 7)
         {
             if (phase == 3) player.GetComponent<PlayerStats>().TakeDamage(1);
@@ -82,7 +74,6 @@ public class ApolloBoss : MonoBehaviour
         }
     }
 
-    // the whole fight, from top to bottom
     IEnumerator Fight()
     {
         arenaWall.SetActive(true);
@@ -91,22 +82,18 @@ public class ApolloBoss : MonoBehaviour
         FindObjectOfType<LevelManager>().currentCheckpoint = arenaStart.gameObject;
         if (AudioManager.Instance != null) AudioManager.Instance.PlayMusic(AudioManager.Instance.apolloMusic);
 
-        // ---------- Phase 1: Bow ----------
         health = hitsPerPhase;
         while (health > 0) yield return BowTurn();
 
-        // ---------- Phase 2: Lyre ----------
         phase = 2;
         health = hitsPerPhase;
         while (health > 0) yield return LyreTurn();
 
-        // the crown breaks: wait until Icarus takes the last wing piece
         anim.Play("ApolloCrown");
         GameObject piece = Instantiate(wingPiecePrefab, crownSpawn.position, Quaternion.identity);
-        piece.GetComponent<WingPiece>().unlocks = "crown";   // no new move, the wings are complete
+        piece.GetComponent<WingPiece>().unlocks = "crown";
         while (piece != null) yield return null;
 
-        // ---------- Phase 3: Sun Chariot ----------
         phase = 3;
         health = hitsPerPhase;
         anim.Play("Chariot");
@@ -123,17 +110,17 @@ public class ApolloBoss : MonoBehaviour
     IEnumerator BowTurn()
     {
         yield return MoveNearIcarus();
-        anim.speed = 0.5f;                              // one shot per second
+        anim.speed = 0.5f;
         anim.Play("ApolloBow", 0, 0f);
         for (int i = 0; i < 3; i++)
         {
-            yield return new WaitForSeconds(0.67f);     // drawing the bow
+            yield return new WaitForSeconds(0.67f);
             FaceIcarus();
             Shoot(sunArrowPrefab, "sfx_arrow");
             yield return new WaitForSeconds(0.33f);
         }
         anim.speed = 1;
-        anim.Play("Apollo_Idle");                       // reloading
+        anim.Play("Apollo_Idle");
         yield return Opening();
     }
 
@@ -144,7 +131,6 @@ public class ApolloBoss : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         Shoot(soundRingPrefab, "sfx_lyre_chord");
 
-        // see-through beam = warning, full beam = hurts
         SpriteRenderer beam = mirrorBeam.GetComponent<SpriteRenderer>();
         Collider2D beamBox = mirrorBeam.GetComponent<Collider2D>();
         beam.color = new Color(1, 1, 1, 0.4f);
@@ -163,14 +149,12 @@ public class ApolloBoss : MonoBehaviour
 
     IEnumerator ChariotTurn()
     {
-        // fly up high, to the side of Icarus with more room
         float side = 6;
         if (player.transform.position.x > 64) side = -6;
         yield return MoveTo(new Vector2(player.transform.position.x + side, 14), moveSpeed);
         FaceIcarus();
-        yield return new WaitForSeconds(1.2f);          // warning
+        yield return new WaitForSeconds(1.2f);
 
-        // dive at where Icarus is now
         Vector2 target = player.transform.position + Vector3.up * 0.7f;
         target.y = Mathf.Clamp(target.y, 9.5f, 11f);
         AudioManager.Play("sfx_dash");
@@ -178,12 +162,10 @@ public class ApolloBoss : MonoBehaviour
         yield return MoveTo(target, diveSpeed);
         diving = false;
 
-        // rest just above the platforms
         yield return MoveTo(target + Vector2.up * 3.5f, moveSpeed);
         yield return Opening();
     }
 
-    // he is tired: one sword hit counts
     IEnumerator Opening()
     {
         wasHit = false;
@@ -204,7 +186,6 @@ public class ApolloBoss : MonoBehaviour
         sr.color = Color.white;
     }
 
-    // called by Icarus's sword
     public void TakeHit()
     {
         if (!canBeHit) return;
@@ -222,13 +203,11 @@ public class ApolloBoss : MonoBehaviour
         transform.localScale = Vector3.one;
         AudioManager.BossFight(false);
         AudioManager.Play("sfx_victory");
-        yield return MoveTo(new Vector2(transform.position.x, -8), 7);   // falls into the clouds
+        yield return MoveTo(new Vector2(transform.position.x, -8), 7);
         arenaWall.SetActive(false);
         sr.enabled = false;
-        gameObject.AddComponent<FadeOut>();             // ending scene, if there is one
+        gameObject.AddComponent<FadeOut>();
     }
-
-    // ---------- helpers ----------
 
     void Shoot(GameObject prefab, string sound)
     {
@@ -238,16 +217,14 @@ public class ApolloBoss : MonoBehaviour
         Vector3 from = transform.position + new Vector3(dir, 1.7f, 0);
         Vector3 to = player.transform.position + Vector3.up * 0.7f;
         GameObject shot = Instantiate(prefab, from, Quaternion.identity);
-        shot.transform.right = (Vector2)(to - from);    // point it at Icarus
+        shot.transform.right = (Vector2)(to - from);
     }
 
-    // the art faces right, so flipX = true means facing left
     void FaceIcarus()
     {
         sr.flipX = player.transform.position.x < transform.position.x;
     }
 
-    // goes to the spot about 7.5 away from Icarus: on screen, with a pillar in between
     IEnumerator MoveNearIcarus()
     {
         anim.Play("Apollo_Idle");
@@ -278,7 +255,6 @@ public class ApolloBoss : MonoBehaviour
         }
     }
 
-    // carries Icarus up to the sky platforms, the camera follows
     IEnumerator LiftIcarus()
     {
         lifting = true;
@@ -298,7 +274,6 @@ public class ApolloBoss : MonoBehaviour
         lifting = false;
     }
 
-    // Apollo and Icarus don't push each other
     void PassThroughIcarus()
     {
         foreach (Collider2D his in player.GetComponentsInChildren<Collider2D>())

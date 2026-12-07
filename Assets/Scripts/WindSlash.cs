@@ -1,10 +1,9 @@
 using UnityEngine;
 
-// Lab 9 bullet: flies the way Icarus is facing and damages the first enemy it hits
 public class WindSlash : MonoBehaviour
 {
     public float speed = 12f;
-    public float lifeTime = 1f;   // seconds before it disappears
+    public float lifeTime = 1f;
 
     private Rigidbody2D rb;
     private SpriteRenderer sr;
@@ -23,7 +22,7 @@ public class WindSlash : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.isTrigger) return;   // ignore spears, heat zones and checkpoints
+        if (other.isTrigger) return;
 
         HopliteEnemy hoplite = other.GetComponent<HopliteEnemy>();
         LaurelArcher archer = other.GetComponent<LaurelArcher>();
@@ -35,7 +34,6 @@ public class WindSlash : MonoBehaviour
         if (helion != null) helion.TakeHit();
         if (apollo != null) apollo.TakeHit();
 
-        // gone after hitting an enemy, a wall or a pillar
         bool hitEnemy = hoplite != null || archer != null || helion != null || apollo != null;
         if (hitEnemy || other.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {

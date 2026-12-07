@@ -13,10 +13,8 @@ public class PlayerStats : MonoBehaviour
     private float immunityTime = 0f;
     public float immunityDuration = 1.5f;
 
-    // set by PlayerController while dashing, so the dash dodges hits
     public bool dashInvincible = false;
 
-    // Start is called before the first frame update
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -53,13 +51,11 @@ public class PlayerStats : MonoBehaviour
                 Destroy(this.gameObject);
             }
 
-            // only start the immunity after a real hit (not when the dash dodged it)
             isImmune = true;
             immunityTime = 0f;
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
         if(isImmune)

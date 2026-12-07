@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Fades to black, then loads the next scene in File > Build Settings.
-// Does nothing if there is no next scene.
 public class FadeOut : MonoBehaviour
 {
     public float fadeTime = 1.5f;

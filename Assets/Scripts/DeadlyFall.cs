@@ -4,10 +4,8 @@ using UnityEngine;
 
 public class DeadlyFall : MonoBehaviour
 {
-    // Start is called before the first frame update
     void Start()
     {
-        
     }
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -18,9 +16,7 @@ public class DeadlyFall : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
     }
 }

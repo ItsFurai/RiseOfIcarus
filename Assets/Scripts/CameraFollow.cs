@@ -7,10 +7,8 @@ public class CameraFollow : MonoBehaviour
     public Transform Target;
     public float cameraSpeed;
     public float minX = -1.2f, maxX = 124.2f, minY = 0f, maxY = 3f;
-    // Start is called before the first frame update
     void Start()
     {
-
     }
     void FixedUpdate()
     {
@@ -23,9 +21,7 @@ public class CameraFollow : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
     }
 }

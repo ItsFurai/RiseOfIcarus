@@ -1,25 +1,21 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// The castle at the end of the level. Helion's defeat opens it,
-// then walking into the doorway fades to black and loads the next scene.
 public class CityGate : MonoBehaviour
 {
-    public Sprite openSprite;       // prop_city_gate_open
-    public float fadeTime = 1.5f;   // seconds to go fully black
+    public Sprite openSprite;
+    public float fadeTime = 1.5f;
 
     bool open;
     bool leaving;
-    float fade;                     // 0 = clear, 1 = black
+    float fade;
 
-    // called by HelionBoss when he is defeated
     public void Open()
     {
         open = true;
         GetComponent<SpriteRenderer>().sprite = openSprite;
         AudioManager.Play("sfx_victory");
 
-        // quiet while the victory note plays, then the level music comes back
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.musicSource.Stop();
@@ -33,7 +29,6 @@ public class CityGate : MonoBehaviour
 
         if (!leaving)
         {
-            // Icarus is in the doorway: stop him and start the fade
             PlayerController player = FindObjectOfType<PlayerController>();
             if (player != null && Mathf.Abs(player.transform.position.x - transform.position.x) < 0.5f)
             {
@@ -49,13 +44,11 @@ public class CityGate : MonoBehaviour
         fade += Time.deltaTime / fadeTime;
         if (fade >= 1)
         {
-            // next scene in File > Build Settings
             int next = SceneManager.GetActiveScene().buildIndex + 1;
             if (next < SceneManager.sceneCountInBuildSettings) SceneManager.LoadScene(next);
         }
     }
 
-    // draws the black screen on top of everything
     void OnGUI()
     {
         if (!leaving) return;

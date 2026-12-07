@@ -4,19 +4,17 @@ using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
-    public Sprite litSprite;   // workbench_lit: shown once Icarus reaches the bench
+    public Sprite litSprite;
 
-    // Start is called before the first frame update
     void Start()
     {
-        
     }
     void OnTriggerEnter2D(Collider2D other)
     {
         if(other.tag == "Player")
         {
             LevelManager level = FindObjectOfType<LevelManager>();
-            if (level.currentCheckpoint != gameObject) AudioManager.Play("sfx_checkpoint");   // only the first touch
+            if (level.currentCheckpoint != gameObject) AudioManager.Play("sfx_checkpoint");
             level.currentCheckpoint = gameObject;
             if (litSprite != null)
             {
@@ -25,9 +23,7 @@ public class Checkpoint : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
     }
 }

@@ -1,10 +1,9 @@
 using UnityEngine;
 
-// Apollo's sun arrow and sound ring. Flies the way it points and hurts Icarus.
 public class SunShot : MonoBehaviour
 {
     public float speed = 12f;
-    public bool stoppedByPillars = true;   // arrows yes, sound rings no
+    public bool stoppedByPillars = true;
 
     void Start()
     {

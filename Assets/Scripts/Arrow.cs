@@ -1,15 +1,14 @@
 using UnityEngine;
 
-// Flies straight. Hurts Icarus on touch, breaks on the ground, vanishes after 3 seconds.
 public class Arrow : MonoBehaviour
 {
     public float speed = 8f;
     public int damage = 1;
-    public float direction = -1;   // set by the archer: -1 left, 1 right
+    public float direction = -1;
 
     void Start()
     {
-        GetComponent<SpriteRenderer>().flipX = direction > 0;   // the art points left
+        GetComponent<SpriteRenderer>().flipX = direction > 0;
         Destroy(gameObject, 3f);
     }
 

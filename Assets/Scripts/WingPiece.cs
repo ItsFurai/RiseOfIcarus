@@ -1,9 +1,8 @@
 using UnityEngine;
 
-// Wing piece pickup. Level 2's piece unlocks the air dash.
 public class WingPiece : MonoBehaviour
 {
-    public string unlocks = "airDash";   // doubleJump, airDash, windSlash, glide or wingBeat
+    public string unlocks = "airDash";
 
     void OnTriggerEnter2D(Collider2D other)
     {

@@ -34,6 +34,8 @@ public class PlayerController : MonoBehaviour
     public float dashSpeed = 18f;
     public float dashTime = 0.15f;
     public float glideFallSpeed = 1.5f;
+    public float updraftSpeed = 5f;
+    public bool inUpdraft;
     public float wingBeatSpeed = 16f;
     public float wingBeatTime = 0.25f;
 
@@ -152,10 +154,11 @@ public class PlayerController : MonoBehaviour
         }
         anim.SetFloat("Speed", Mathf.Abs(GetComponent<Rigidbody2D>().velocity.x));
 
-        bool glideNow = hasGlide && !isGrounded && Input.GetKey(Spacebar) && rb.velocity.y < 0;
+        bool glideNow = hasGlide && !isGrounded && Input.GetKey(Spacebar) && (rb.velocity.y < 0 || inUpdraft);
         if (glideNow)
         {
-            rb.velocity = new Vector2(rb.velocity.x, Mathf.Max(rb.velocity.y, -glideFallSpeed));
+            if (inUpdraft) rb.velocity = new Vector2(rb.velocity.x, updraftSpeed);
+            else rb.velocity = new Vector2(rb.velocity.x, Mathf.Max(rb.velocity.y, -glideFallSpeed));
             anim.SetFloat("Height", 0);
             if (Time.time >= attackingUntil) anim.Play("IcarusGlide");
         }
@@ -184,6 +187,10 @@ public class PlayerController : MonoBehaviour
                 if (helion != null) helion.TakeHit();
                 ApolloBoss apollo = hit.GetComponent<ApolloBoss>();
                 if (apollo != null) apollo.TakeHit();
+                GildedSentinel sentinel = hit.GetComponent<GildedSentinel>();
+                if (sentinel != null) sentinel.TakeHit(transform.position);
+                ColossusCore core = hit.GetComponent<ColossusCore>();
+                if (core != null) core.TakeHit();
             }
         }
 
